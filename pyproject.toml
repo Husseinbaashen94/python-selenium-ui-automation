@@ -1,0 +1,23 @@
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers --strict-config -ra --html=reports/report.html --self-contained-html --junitxml=reports/junit.xml"
+xfail_strict = true
+markers = [
+    "unit: fast checks of the framework itself, no browser needed",
+    "ui: every browser test (applied automatically to tests/ui)",
+    "smoke: the critical path; run on every change",
+    "regression: all browser tests except known defects (applied automatically)",
+    "negative: invalid input and blocked access",
+    "e2e: complete shopper journeys across several pages",
+    "known_defect: documents a bug in the site; expected to fail until it is fixed",
+]
+filterwarnings = ["ignore:urllib3 v2 only supports OpenSSL"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "PT", "SIM"]
